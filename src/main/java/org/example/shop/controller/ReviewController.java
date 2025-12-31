@@ -17,6 +17,11 @@ import java.util.List;
 public class ReviewController {
     private final ReviewService reviewService;
 
+    @GetMapping("/latest")
+    public ResponseEntity<List<ReviewDto>> getTop6LatestReviews() {
+        return ResponseEntity.ok(reviewService.getTop6LatestReviews());
+    }
+
     @GetMapping("/product/{productId}")
     public ResponseEntity<List<Review>> getReviewsByProductId(@PathVariable Long productId) {
         return ResponseEntity.ok(reviewService.getReviewsByProductId(productId));

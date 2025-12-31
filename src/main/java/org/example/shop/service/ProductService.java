@@ -3,6 +3,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.shop.model.Category;
 import org.example.shop.model.Product;
 import org.example.shop.repository.CategoryRepository;
+import org.example.shop.repository.ProductImageRepository;
 import org.example.shop.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
@@ -14,8 +15,11 @@ import java.util.Optional;
 public class ProductService {
     private final ProductRepository repo;
     private final CategoryRepository categoryRepository;
+    private final ProductImageRepository imageRepository;
 
-    public List<Product> getAllProducts() { return repo.findAll(); }
+    public List<Product> getAllProducts() {
+        return repo.findAll();
+    }
 
     public Product getProductById(Long id) {
         return repo.findById(id).orElseThrow(() -> new RuntimeException("Product not found"));
